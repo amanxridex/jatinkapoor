@@ -1,0 +1,36 @@
+# Jatin Kapoor Consulting
+
+> Clarity. Strategy. Growth. Multi-domain consulting for individuals, professionals, entrepreneurs, and businesses, with online consultation booking and transparent pricing in Canadian Dollars (CAD).
+
+## Consultant Overview
+- **Name**: Jatin Kapoor
+- **Role**: Multi-Domain Consultant & Strategic Advisor
+- **Location**: Toronto, Ontario, Canada (Online Worldwide)
+- **Primary Timezone**: America/Toronto (EST/EDT)
+- **Default Currency**: Canadian Dollar (CAD / C$)
+
+## Consulting Services
+- **Business Consulting** (`/book`): Operational bottlenecks, revenue clarity, process optimization — C$150.00 CAD / 60 min
+- **Strategy Consulting** (`/book`): Strategic roadmap planning, market positioning, risk assessment — C$200.00 CAD / 60 min
+- **Career Consulting** (`/book`): Career transition planning, role evaluation, career roadmap — C$100.00 CAD / 60 min
+- **Professional Development** (`/book`): Leadership communication, stakeholder management, productivity systems — C$100.00 CAD / 60 min
+- **Personal Growth Consulting** (`/book`): Goal setting, habit architecture, work-life alignment — C$85.00 CAD / 45 min
+- **Startup Consulting** (`/book`): Idea validation, MVP scoping, go-to-market planning — C$150.00 CAD / 60 min
+- **Technology Consulting** (`/book`): Tech stack selection, system architecture review, build vs. buy — C$175.00 CAD / 60 min
+- **Digital Transformation Consulting** (`/book`): Workflow digitization, tool consolidation, automation — C$175.00 CAD / 60 min
+- **Project Management Consulting** (`/book`): Scope & timeline recovery, milestone planning, governance — C$125.00 CAD / 60 min
+- **General Consultation** (`/book`): Exploratory problem-solving and discovery — C$50.00 CAD / 30 min
+
+## Interactive Tools & Key Pages
+- **Home**: `/`
+- **About Jatin Kapoor**: `/about`
+- **Services & CAD Rates**: `/services`
+- **How I Can Help**: `/how-i-can-help`
+- **Car Loan EMI Calculator (CAD / USD / INR)**: `/emi-calculator`
+- **Book a Consultation (Live Timezone Calendar)**: `/book`
+- **Contact**: `/contact`
+
+## Frequently Asked Questions
+- **How do online consultations work?** Select a service, date, and time in your local timezone, share what you need help with, and complete secure Stripe Checkout in CAD.
+- **What currency are prices listed in?** All consultation rates are listed and processed in Canadian Dollars (CAD).
+- **What timezone are appointment times shown in?** The booking calendar detects your local timezone automatically while storing all appointments in UTC.
