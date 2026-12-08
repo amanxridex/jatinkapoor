@@ -191,7 +191,12 @@ export function CardDeal({
       const availW = Math.min(W * 0.9, 1100);
       const effHeadroom = phone ? Math.max(hr, 0.25) : hr;
       const effAspect = phone ? Math.min(asp, 0.5) : asp;
-      const availH = H * (1 - effHeadroom - fr);
+      const headerEl = pane.querySelector<HTMLElement>('.cd-header-overlay');
+      const headerBottom = headerEl
+        ? headerEl.offsetTop + headerEl.offsetHeight
+        : H * effHeadroom;
+      const topClearance = Math.max(H * effHeadroom, headerBottom + 24);
+      const availH = Math.max(180, H - topClearance - H * fr);
       const w = phone
         ? Math.min(availW, 500)
         : Math.min(
@@ -202,7 +207,7 @@ export function CardDeal({
       const totalW = cols * w + (cols - 1) * gap;
       const totalH = rows * size.h + (rows - 1) * gap;
       overflow = Math.max(0, totalH - availH);
-      const top = H * effHeadroom + Math.max(0, (availH - totalH) / 2) - H / 2;
+      const top = topClearance + Math.max(0, (availH - totalH) / 2) - H / 2;
 
       side = els.map((_, i) =>
         cols === 1 ? (i % 2 ? 1 : -1) : i % cols < cols / 2 ? -1 : 1,

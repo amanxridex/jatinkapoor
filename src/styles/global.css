@@ -1439,7 +1439,7 @@ img {
 .cd-header-overlay {
   position: relative;
   z-index: 2;
-  padding-top: clamp(82px, 10vh, 108px);
+  padding-top: clamp(72px, 8.5vh, 96px);
   text-align: center;
   pointer-events: none;
   transform: translateY(calc(var(--pan, 0) * -0.35px));
