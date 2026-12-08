@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
 
 export const MainLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
+  const navType = useNavigationType();
 
   useEffect(() => {
     setMobileOpen(false);
     setMoreOpen(false);
-  }, [location.pathname]);
+    if (navType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname, navType]);
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -24,6 +28,7 @@ export const MainLayout: React.FC = () => {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="navbar">
+        <div key={`bar-${location.pathname}`} className="page-route-bar" aria-hidden="true" />
         <div className="container navbar-inner">
           <Link to="/" aria-label="Jatin Kapoor Home">
             <BrandLogo />
@@ -78,7 +83,12 @@ export const MainLayout: React.FC = () => {
       </header>
 
       <main style={{ flex: 1 }}>
-        <Outlet />
+        <div
+          key={location.pathname}
+          className={`page-transition ${navType === 'POP' ? 'page-enter-back' : 'page-enter-forward'}`}
+        >
+          <Outlet />
+        </div>
       </main>
 
       <footer className="footer">
