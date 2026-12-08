@@ -216,10 +216,9 @@ export const HomePage: React.FC = () => {
         cards={specialtyCards}
         columns={2}
         aspect={0.54}
-        length={1.85}
+        length={1.25}
         tint="#F97316"
         tintInk="#FFFFFF"
-        curl={78}
         headroom={0.3}
         footroom={0.08}
       >
