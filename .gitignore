@@ -11,6 +11,10 @@ __pycache__/
 .pytest_cache/
 
 # Builds
+dist/
+build/
+tsconfig.tsbuildinfo
+.vercel
 frontend/dist/
 frontend/build/
 backend/node/dist/

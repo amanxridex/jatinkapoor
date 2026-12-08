@@ -9,13 +9,8 @@ import type {
   Testimonial,
 } from '../types';
 
-const isLocalDirect =
-  typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || (isLocalDirect ? 'http://localhost:8000' : '');
-const PAYMENT_API_BASE =
-  import.meta.env.VITE_PAYMENT_API_BASE_URL || (isLocalDirect ? 'http://localhost:4000' : '');
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const PAYMENT_API_BASE = import.meta.env.VITE_PAYMENT_API_BASE_URL || '';
 
 const readCache = new Map<string, { ts: number; data: unknown }>();
 const inflightGets = new Map<string, Promise<unknown>>();
