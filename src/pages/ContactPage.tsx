@@ -156,7 +156,7 @@ export const ContactPage: React.FC = () => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <img src="/icons/location.svg" alt="" className="icon-inline" />
-                <span>{contactInfo?.location || 'Toronto, Ontario, Canada (Online Worldwide)'}</span>
+                <span>{contactInfo?.location || 'Edmonton, Alberta, Canada (Online Worldwide)'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <img src="/icons/clock.svg" alt="" className="icon-inline" />

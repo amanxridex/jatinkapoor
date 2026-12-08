@@ -109,7 +109,7 @@ export const MainLayout: React.FC = () => {
               </p>
               <p style={{ margin: '12px 0 0', fontSize: '0.86rem', color: 'var(--ink-soft)', display: 'flex', alignItems: 'center' }}>
                 <span className="footer-status-dot" />
-                Toronto, Ontario &middot; Available Worldwide
+                Edmonton, Canada &middot; Available Worldwide
               </p>
             </div>
             <div>
@@ -146,7 +146,7 @@ export const MainLayout: React.FC = () => {
 
           <div className="footer-bottom">
             <span>&copy; {new Date().getFullYear()} Jatin Kapoor Consulting. All rights reserved.</span>
-            <span>Toronto, Canada &middot; CAD ($) &middot; Stripe Verified</span>
+            <span>Edmonton, Canada &middot; CAD ($) &middot; Stripe Verified</span>
           </div>
         </div>
       </footer>
