@@ -206,8 +206,14 @@ export const BookingPage: React.FC = () => {
         preferred_communication: preferredComm,
       });
 
-      // 2. Create Stripe Checkout Session in CAD via Node.js service
-      const checkout = await api.createCheckoutSession(booking.id);
+      try {
+        sessionStorage.setItem(`jk_booking_${booking.id}`, JSON.stringify(booking));
+      } catch {
+        // ignore storage quota errors
+      }
+
+      // 2. Create Stripe Checkout Session in CAD
+      const checkout = await api.createCheckoutSession(booking.id, booking);
       if (checkout.url) {
         window.location.href = checkout.url;
       } else {

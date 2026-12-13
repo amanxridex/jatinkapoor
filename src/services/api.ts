@@ -110,7 +110,13 @@ export const api = {
     }
     return res;
   },
-  getBooking: (bookingId: string) => requestJson<BookingRecord>(`${API_BASE}/api/bookings/${bookingId}`),
+  getBooking: (bookingId: string, sessionId?: string, demo?: boolean) => {
+    const qs = new URLSearchParams();
+    if (sessionId) qs.set('session_id', sessionId);
+    if (demo) qs.set('demo', '1');
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return requestJson<BookingRecord>(`${API_BASE}/api/bookings/${bookingId}${suffix}`);
+  },
   getFaqs: () => requestJson<FaqItem[]>(`${API_BASE}/api/faqs`, {}, true),
   getTestimonials: () => requestJson<Testimonial[]>(`${API_BASE}/api/testimonials`, {}, true),
   getSiteSettings: () => requestJson<SiteSettingsMap>(`${API_BASE}/api/site-settings`, {}, true),
@@ -140,13 +146,13 @@ export const api = {
     return res;
   },
 
-  // Node.js Stripe Payment endpoints
-  createCheckoutSession: (bookingId: string) =>
-    requestJson<{ sessionId: string; url: string; currency: string; amount_cents: number }>(
+  // Stripe Payment endpoints
+  createCheckoutSession: (bookingId: string, booking?: BookingRecord) =>
+    requestJson<{ session_id: string; url: string; currency?: string; amount_cents?: number; demo?: boolean }>(
       `${PAYMENT_API_BASE}/api/payments/create-checkout-session`,
       {
         method: 'POST',
-        body: JSON.stringify({ booking_id: bookingId }),
+        body: JSON.stringify({ booking_id: bookingId, booking }),
       }
     ),
   getPaymentStatus: (paymentId: string) =>
