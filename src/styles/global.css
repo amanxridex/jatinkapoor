@@ -1478,8 +1478,21 @@ img {
   position: sticky;
   top: 72px;
   height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   contain: layout style;
+}
+.cd-header-slot {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+.cd-cards-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
 }
 .cd-light {
   pointer-events: none;

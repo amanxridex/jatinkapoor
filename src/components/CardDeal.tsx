@@ -62,6 +62,7 @@ export function CardDeal({
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
 
   const settings = useRef({
     columns,
@@ -78,10 +79,11 @@ export function CardDeal({
   useEffect(() => {
     const sec = section.current;
     const pane = panel.current;
-    if (!sec || !pane) return;
+    const vp = viewport.current;
+    if (!sec || !pane || !vp) return;
 
-    const els = [...pane.querySelectorAll<HTMLDivElement>('[data-card]')];
-    const light = pane.querySelector<HTMLDivElement>('[data-light]');
+    const els = [...vp.querySelectorAll<HTMLDivElement>('[data-card]')];
+    const light = vp.querySelector<HTMLDivElement>('[data-light]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const n = els.length;
     let raf = 0;
@@ -97,36 +99,29 @@ export function CardDeal({
     const glow = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const layout = () => {
-      W = pane.clientWidth;
-      H = pane.clientHeight;
-      const { columns: colsCfg, aspect: asp, length: len, headroom: hr, footroom: fr } =
-        settings.current;
+      W = vp.clientWidth;
+      H = vp.clientHeight;
+      const { columns: colsCfg, aspect: asp, length: len } = settings.current;
       const phone = W < 640;
       const cols = phone ? 1 : Math.min(colsCfg, n);
       const rows = Math.ceil(n / cols);
-      const gap = phone ? 12 : Math.min(22, Math.max(12, W * 0.015));
-      const availW = Math.min(W * 0.9, 1100);
-      const effHeadroom = phone ? Math.max(hr, 0.25) : hr;
-      const effAspect = phone ? Math.min(asp, 0.5) : asp;
-
-      const headerEl = pane.querySelector<HTMLElement>('.cd-header-overlay');
-      const headerBottom = headerEl
-        ? headerEl.offsetTop + headerEl.offsetHeight
-        : H * effHeadroom;
-      const topClearance = Math.max(H * effHeadroom, headerBottom + 24);
-      const availH = Math.max(180, H - topClearance - H * fr);
+      const gap = phone ? 10 : Math.min(22, Math.max(12, W * 0.015));
+      const availW = Math.min(W * 0.92, 1100);
+      const padY = phone ? 16 : 24;
+      const availH = Math.max(160, H - padY * 2);
 
       const w = phone
-        ? Math.min(availW, 500)
+        ? Math.min(availW, 480)
         : Math.min(
             (availW - gap * (cols - 1)) / cols,
-            (availH - gap * (rows - 1)) / rows / effAspect,
+            (availH - gap * (rows - 1)) / rows / asp,
           );
-      size = { w, h: w * effAspect };
+      const h = phone ? Math.max(118, Math.min(w * 0.36, (availH - gap * (rows - 1)) / rows)) : w * asp;
+      size = { w, h };
       const totalW = cols * w + (cols - 1) * gap;
       const totalH = rows * size.h + (rows - 1) * gap;
       overflow = Math.max(0, totalH - availH);
-      const top = topClearance + Math.max(0, (availH - totalH) / 2) - H / 2;
+      const top = -H / 2 + padY + Math.max(0, (availH - totalH) / 2);
 
       side = els.map((_, i) =>
         cols === 1 ? (i % 2 ? 1 : -1) : i % cols < cols / 2 ? -1 : 1,
@@ -145,7 +140,7 @@ export function CardDeal({
         el.style.height = `${size.h}px`;
         el.style.margin = `${-size.h / 2}px 0 0 ${-w / 2}px`;
       });
-      pane.style.perspective = `${Math.max(900, W * 1.1)}px`;
+      vp.style.perspective = `${Math.max(900, W * 1.1)}px`;
       sec.style.height = `calc(${phone ? Math.min(len, 1.35) : len} * 100svh + ${Math.round(overflow * 1.2)}px)`;
     };
 
@@ -153,10 +148,11 @@ export function CardDeal({
       const dt = Math.min(0.05, (now - then) / 1000);
       then = now;
 
+      const paneH = pane.clientHeight || window.innerHeight;
       const rect = sec.getBoundingClientRect();
       const target = reduced
         ? 1
-        : clamp((H * 0.48 - rect.top) / Math.max(1, rect.height - H * 0.52));
+        : clamp((paneH * 0.45 - rect.top) / Math.max(1, rect.height - paneH * 0.55));
       P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 14));
       pane.style.setProperty('--p', P.toFixed(4));
 
@@ -243,12 +239,12 @@ export function CardDeal({
       layout();
       wake();
     });
-    ro.observe(pane);
+    ro.observe(vp);
     wake();
 
     const onMove = (e: PointerEvent) => {
       if (W < 768) return;
-      const b = pane.getBoundingClientRect();
+      const b = vp.getBoundingClientRect();
       glow.tx = e.clientX - b.left - b.width / 2;
       glow.ty = e.clientY - b.top - b.height / 2;
       wake();
@@ -259,16 +255,16 @@ export function CardDeal({
       wake();
     };
     onLeave();
-    pane.addEventListener('pointermove', onMove);
-    pane.addEventListener('pointerleave', onLeave);
+    vp.addEventListener('pointermove', onMove);
+    vp.addEventListener('pointerleave', onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       removeEventListener('scroll', wake);
       ro.disconnect();
-      pane.removeEventListener('pointermove', onMove);
-      pane.removeEventListener('pointerleave', onLeave);
+      vp.removeEventListener('pointermove', onMove);
+      vp.removeEventListener('pointerleave', onLeave);
     };
   }, [cards.length]);
 
@@ -292,20 +288,22 @@ export function CardDeal({
           } as CSSProperties
         }
       >
-        {children}
-        <div data-light aria-hidden="true" className="cd-light" />
-        <div className="cd-stage" aria-hidden="true">
-          {cards.map((card, i) => (
-            <div key={i} data-card className="cd-card" style={{ opacity: 0 }}>
-              <div
-                data-flat
-                className="cd-flat"
-                style={{ borderRadius: 'var(--radius)' }}
-              >
-                <Face card={card} />
+        <div className="cd-header-slot">{children}</div>
+        <div ref={viewport} className="cd-cards-viewport">
+          <div data-light aria-hidden="true" className="cd-light" />
+          <div className="cd-stage" aria-hidden="true">
+            {cards.map((card, i) => (
+              <div key={i} data-card className="cd-card" style={{ opacity: 0 }}>
+                <div
+                  data-flat
+                  className="cd-flat"
+                  style={{ borderRadius: 'var(--radius)' }}
+                >
+                  <Face card={card} />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         <ul className="cd-sr-only">
           {cards.map((c, i) => (
