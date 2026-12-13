@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
+import { useSiteTheme } from '../hooks/useTheme';
 
 export const MainLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const navType = useNavigationType();
+  const { theme, toggleTheme } = useSiteTheme();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -26,7 +28,7 @@ export const MainLayout: React.FC = () => {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="ed-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="navbar">
         <div key={`bar-${location.pathname}`} className="page-route-bar" aria-hidden="true" />
         <div className="container navbar-inner">
@@ -156,7 +158,18 @@ export const MainLayout: React.FC = () => {
 
           <div className="footer-bottom">
             <span>&copy; {new Date().getFullYear()} Jatin Kapoor Consulting. All rights reserved.</span>
-            <span>Edmonton, Canada &middot; CAD ($) &middot; Stripe Verified</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+              <span>Edmonton, Canada &middot; CAD ($) &middot; Stripe Verified</span>
+              <button
+                type="button"
+                className="theme-switcher-btn"
+                onClick={toggleTheme}
+                aria-label="Switch website theme"
+              >
+                <span className="theme-switcher-dot" aria-hidden="true" />
+                {theme === 'editorial' ? 'Theme: Editorial Amber' : 'Theme: Sunset Light'}
+              </button>
+            </div>
           </div>
         </div>
       </footer>
