@@ -148,7 +148,9 @@ export const ContactPage: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <img src="/icons/mail.svg" alt="" className="icon-inline" />
-                <span>{contactInfo?.email || 'consult@jatinkapoor.example'}</span>
+                <a href={`mailto:${contactInfo?.email || 'consult@jatinkapoor.solutions'}`} style={{ color: 'inherit' }}>
+                  {contactInfo?.email || 'consult@jatinkapoor.solutions'}
+                </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <img src="/icons/phone.svg" alt="" className="icon-inline" />
