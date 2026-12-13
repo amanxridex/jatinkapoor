@@ -174,15 +174,6 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="hero-portrait-stage hero-animate-2" data-parallax="0.14">
-            <div className="hero-float-card hero-float-top">
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--orange-hover)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Live Calendar
-              </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}>
-                Instant Timezone Booking
-              </div>
-            </div>
-
             <div className="profile-placeholder-card">
               <div className="profile-portrait-wrap">
                 <img
@@ -197,15 +188,6 @@ export const HomePage: React.FC = () => {
               <p style={{ color: 'var(--orange-hover)', fontSize: '0.86rem', fontWeight: 600, margin: 0 }}>
                 {hp?.profile_image_placeholder_text || 'Multi-Domain Consultant & Advisor'}
               </p>
-            </div>
-
-            <div className="hero-float-card hero-float-bottom">
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--success)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Stripe Verified
-              </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}>
-                1-on-1 Private Sessions · CAD
-              </div>
             </div>
           </div>
         </div>
