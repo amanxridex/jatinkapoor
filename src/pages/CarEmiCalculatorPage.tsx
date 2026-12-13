@@ -67,36 +67,59 @@ export const CarEmiCalculatorPage: React.FC = () => {
   return (
     <section className="section section-sm">
       <div className="container">
-        {/* Minimal Header */}
+        {/* Header + Frequency Toggle + Reset */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             flexWrap: 'wrap',
             gap: 16,
             marginBottom: 28,
           }}
         >
-          <h1 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.6rem)', margin: 0, textTransform: 'uppercase' }}>
-            PAYMENT CALCULATOR
-          </h1>
+          <div>
+            <span className="eyebrow" style={{ marginBottom: 6 }}>Auto Financing Estimator · CAD ($)</span>
+            <h1 style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.6rem)', margin: 0, textTransform: 'uppercase' }}>
+              PAYMENT CALCULATOR
+            </h1>
+          </div>
 
-          <div className="segmented" role="group" aria-label="Payment Frequency">
-            {([
-              { id: 'monthly', label: 'Monthly' },
-              { id: 'biweekly', label: 'Bi-Weekly' },
-              { id: 'weekly', label: 'Weekly' },
-            ] as { id: PaymentFrequency; label: string }[]).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className={`segmented-btn ${frequency === f.id ? 'active' : ''}`}
-                onClick={() => setFrequency(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              style={{ minHeight: 38, padding: '6px 12px', fontSize: '0.82rem' }}
+              onClick={() => {
+                setPriceInput('25000');
+                setTradeInInput('0');
+                setExistingLoanInput('0');
+                setDownInput('0');
+                setTenureInput('60');
+                setTaxInput('13');
+                setRateInput('6.99');
+                setFrequency('monthly');
+              }}
+            >
+              Reset
+            </button>
+
+            <div className="segmented" role="group" aria-label="Payment Frequency">
+              {([
+                { id: 'monthly', label: 'Monthly' },
+                { id: 'biweekly', label: 'Bi-Weekly' },
+                { id: 'weekly', label: 'Weekly' },
+              ] as { id: PaymentFrequency; label: string }[]).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`segmented-btn ${frequency === f.id ? 'active' : ''}`}
+                  onClick={() => setFrequency(f.id)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -274,6 +297,33 @@ export const CarEmiCalculatorPage: React.FC = () => {
                   value={Math.min(18, salesTaxPercent)}
                   onChange={(e) => setTaxInput(Number(e.target.value).toFixed(2))}
                 />
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                  {[
+                    { label: 'AB 5%', val: '5' },
+                    { label: 'BC 12%', val: '12' },
+                    { label: 'ON 13%', val: '13' },
+                    { label: 'QC 14.975%', val: '14.975' },
+                  ].map((p) => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => setTaxInput(p.val)}
+                      style={{
+                        border: '1px solid var(--orange-border)',
+                        background: taxInput === p.val ? 'var(--orange)' : 'var(--orange-soft)',
+                        color: taxInput === p.val ? '#fff' : 'var(--orange-hover)',
+                        borderRadius: 999,
+                        padding: '3px 9px',
+                        fontSize: '0.72rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        transition: 'all 0.16s ease',
+                      }}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="form-group" style={{ marginBottom: 0 }}>
@@ -369,31 +419,48 @@ export const CarEmiCalculatorPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Payment Frequency Comparison Strip */}
-            <div
-              className="grid grid-3 tabular"
-              style={{
-                gap: 10,
-                marginTop: 22,
-                padding: 12,
-                borderRadius: 10,
-                background: 'rgba(255,255,255,0.85)',
-                border: '1px solid var(--border)',
-                fontSize: '0.84rem',
-              }}
-            >
-              <div>
-                <div style={{ color: 'var(--muted)' }}>Monthly</div>
-                <strong>{formatCad(result.monthlyEquivalent)}</strong>
-              </div>
-              <div>
-                <div style={{ color: 'var(--muted)' }}>Bi-Weekly</div>
-                <strong>{formatCad(result.biweeklyEquivalent)}</strong>
-              </div>
-              <div>
-                <div style={{ color: 'var(--muted)' }}>Weekly</div>
-                <strong>{formatCad(result.weeklyEquivalent)}</strong>
-              </div>
+            {/* Clickable Payment Frequency Comparison Strip */}
+            <div className="grid grid-3 tabular" style={{ gap: 10, marginTop: 22 }}>
+              {([
+                { id: 'monthly', label: 'Monthly', val: result.monthlyEquivalent },
+                { id: 'biweekly', label: 'Bi-Weekly', val: result.biweeklyEquivalent },
+                { id: 'weekly', label: 'Weekly', val: result.weeklyEquivalent },
+              ] as { id: PaymentFrequency; label: string; val: number }[]).map((item) => {
+                const isActive = frequency === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFrequency(item.id)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '11px 12px',
+                      borderRadius: 10,
+                      background: isActive ? 'var(--orange-soft)' : 'rgba(255,255,255,0.88)',
+                      border: `1px solid ${isActive ? 'var(--orange)' : 'var(--border)'}`,
+                      cursor: 'pointer',
+                      fontSize: '0.84rem',
+                      transition: 'all 0.18s ease',
+                    }}
+                  >
+                    <div style={{ color: isActive ? 'var(--orange-hover)' : 'var(--muted)', fontWeight: isActive ? 600 : 500 }}>
+                      {item.label}
+                    </div>
+                    <strong style={{ color: 'var(--ink)', fontSize: '0.95rem' }}>{formatCad(item.val)}</strong>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', gap: 16, marginTop: 14, fontSize: '0.78rem', color: 'var(--slate-600)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--ink)' }} />
+                Principal ({principalPct}%)
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--orange)' }} />
+                Interest ({interestPct}%)
+              </span>
             </div>
 
             <div
@@ -433,8 +500,8 @@ export const CarEmiCalculatorPage: React.FC = () => {
               >
                 {showSchedule ? 'Hide Schedule' : `Repayment Schedule (${result.totalPeriods})`}
               </button>
-              <Link to="/book" className="btn btn-primary btn-sm">
-                Book Financial Advice &rarr;
+              <Link to="/book?service=00000000-0000-0000-0000-000000000012" className="btn btn-primary btn-sm">
+                Book Cars Consultancy &rarr;
               </Link>
             </div>
           </div>
@@ -478,8 +545,8 @@ export const CarEmiCalculatorPage: React.FC = () => {
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', marginBottom: 8 }}>How is a vehicle payment calculated?</h2>
             <p style={{ color: 'var(--slate-600)', margin: 0, fontSize: '0.93rem' }}>
-              Your financed amount equals Vehicle Price plus applicable Tax, minus your Down
-              Payment. Periodic payments are then computed across Monthly (12/yr), Bi-Weekly (26/yr), or Weekly (52/yr) terms.
+              Your financed amount equals Vehicle Price minus Trade-In Value, plus Provincial Sales Tax and Existing Loan
+              Balance, minus your Down Payment. Periodic payments are then computed across Monthly (12/yr), Bi-Weekly (26/yr), or Weekly (52/yr) terms.
             </p>
           </div>
           <div className="card">
