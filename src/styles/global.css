@@ -1476,8 +1476,8 @@ img {
 }
 .cd-panel {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: 72px;
+  height: calc(100svh - 72px);
   overflow: hidden;
   contain: layout style;
 }
@@ -1556,10 +1556,9 @@ img {
 .cd-header-overlay {
   position: relative;
   z-index: 2;
-  padding-top: clamp(72px, 8.5vh, 96px);
+  padding-top: clamp(20px, 3.5vh, 40px);
   text-align: center;
   pointer-events: none;
-  transform: translateY(calc(var(--pan, 0) * -0.35px));
 }
 .deal-card-face {
   width: 100%;
