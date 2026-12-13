@@ -496,6 +496,12 @@ html[data-theme="editorial"] .mobile-toggle {
   background: var(--orange);
 }
 
+@media (max-width: 1024px) {
+  html[data-theme="editorial"] body {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (max-width: 900px) {
   .ed-split-grid,
   .ed-phil-grid,

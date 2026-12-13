@@ -1283,7 +1283,10 @@ img {
 
 @media (max-width: 1024px) {
   body {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
   .nav-links,
   .nav-actions {
