@@ -365,7 +365,7 @@ export const HomePage: React.FC = () => {
               {faqs.map((faq) => {
                 const isOpen = openFaq === faq.id;
                 return (
-                  <div className="card" key={faq.id} style={{ padding: '18px 22px' }}>
+                  <div className={`card faq-card ${isOpen ? 'open' : ''}`} key={faq.id}>
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : faq.id)}
@@ -387,15 +387,13 @@ export const HomePage: React.FC = () => {
                       }}
                     >
                       <span>{faq.question}</span>
-                      <span style={{ color: 'var(--orange)', fontSize: '1.25rem', lineHeight: 1 }}>
-                        {isOpen ? '−' : '+'}
-                      </span>
+                      <span className="faq-plus" aria-hidden="true">+</span>
                     </button>
-                    {isOpen && (
-                      <p className="faq-answer" style={{ marginTop: 12, marginBottom: 0, color: 'var(--slate-600)' }}>
-                        {faq.answer}
-                      </p>
-                    )}
+                    <div className={`faq-collapse ${isOpen ? 'open' : ''}`} aria-hidden={!isOpen}>
+                      <div className="faq-collapse-inner">
+                        <p>{faq.answer}</p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
