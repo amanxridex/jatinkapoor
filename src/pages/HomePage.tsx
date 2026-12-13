@@ -4,7 +4,6 @@ import { api } from '../services/api';
 import { FALLBACK_FAQS, FALLBACK_SERVICES } from '../data/fallbackData';
 import { useScrollReveal } from '../hooks/useReveal';
 import { useSeo } from '../hooks/useSeo';
-import { CardDeal, type DealCard } from '../components/CardDeal';
 import type { ConsultingService, FaqItem, SiteSettingsMap, Testimonial } from '../types';
 import { formatCAD } from '../utils/format';
 
@@ -114,29 +113,11 @@ export const HomePage: React.FC = () => {
     'Multi-domain consulting for individuals, professionals, entrepreneurs, and businesses seeking structured guidance and measurable progress.';
 
   const specialties = [
-    { icon: '/icons/business.svg', title: 'Business & Strategy', desc: 'Operational structure, market positioning, and clear strategic roadmaps.' },
-    { icon: '/icons/strategy.svg', title: 'Career & Personal Growth', desc: 'Career transitions, leadership communication, and intentional goal architecture.' },
-    { icon: '/icons/tech.svg', title: 'Technology & Digital', desc: 'Architecture guidance, workflow modernization, and pragmatic tool selection.' },
-    { icon: '/icons/startup.svg', title: 'Startups & Projects', desc: 'Idea validation, MVP scoping, milestone planning, and delivery execution.' },
+    { icon: '/icons/business.svg', tag: '01 · Specialty', title: 'Business & Strategy', desc: 'Operational structure, market positioning, and clear strategic roadmaps.' },
+    { icon: '/icons/strategy.svg', tag: '02 · Specialty', title: 'Career & Personal Growth', desc: 'Career transitions, leadership communication, and intentional goal architecture.' },
+    { icon: '/icons/tech.svg', tag: '03 · Specialty', title: 'Technology & Digital', desc: 'Architecture guidance, workflow modernization, and pragmatic tool selection.' },
+    { icon: '/icons/startup.svg', tag: '04 · Specialty', title: 'Startups & Projects', desc: 'Idea validation, MVP scoping, milestone planning, and delivery execution.' },
   ];
-
-  const specialtyCards: DealCard[] = specialties.map((item, idx) => ({
-    label: `${item.title}: ${item.desc}`,
-    content: (
-      <div className="deal-card-face">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <div className="icon-img-box" style={{ marginBottom: 0 }}>
-            <img src={item.icon} alt="" className="icon-img" />
-          </div>
-          <span className="deal-card-kicker">0{idx + 1} · Specialty</span>
-        </div>
-        <div>
-          <h3 className="deal-card-title">{item.title}</h3>
-          <p className="deal-card-desc">{item.desc}</p>
-        </div>
-      </div>
-    ),
-  }));
 
   const whyChoose = [
     { icon: '/icons/target.svg', title: 'Tailored, Not Templated', desc: 'Every session is built around your exact situation, constraints, and desired outcomes.' },
@@ -193,25 +174,33 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Consulting Specialties — 3D CardDeal Showcase */}
-      <CardDeal
-        cards={specialtyCards}
-        columns={2}
-        aspect={0.54}
-        length={1.25}
-        tint="#F97316"
-        tintInk="#FFFFFF"
-        headroom={0.3}
-        footroom={0.08}
-      >
-        <div className="container cd-header-overlay">
-          <div className="section-header center" style={{ marginBottom: 0 }}>
+      {/* Consulting Specialties — Fast GPU Bento Grid */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header center">
             <span className="eyebrow">Consulting Specialties</span>
             <h2>Structured Guidance Across Key Domains</h2>
             <p>Focused one-on-one advisory tailored for individuals, leaders, and growing ventures.</p>
           </div>
+          <div className="bento-grid reveal-stagger">
+            {specialties.map((item, idx) => {
+              const spanClass = idx === 0 || idx === 3 ? 'bento-span-7 bento-card-warm' : 'bento-span-5';
+              return (
+                <div className={`card ${spanClass}`} key={item.title}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                    <div className="icon-img-box" style={{ marginBottom: 0 }}>
+                      <img src={item.icon} alt="" className="icon-img" />
+                    </div>
+                    <span className="badge badge-gold">{item.tag}</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.22rem', marginBottom: 8 }}>{item.title}</h3>
+                  <p style={{ color: 'var(--slate-600)', fontSize: '0.96rem', margin: 0 }}>{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </CardDeal>
+      </section>
 
       {/* Featured Consultancy Options (3 Cards — No Time/Price on Home) */}
       <section className="section section-soft">
