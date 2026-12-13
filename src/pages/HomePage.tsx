@@ -231,7 +231,7 @@ export const HomePage: React.FC = () => {
         </div>
       </CardDeal>
 
-      {/* Featured Services Preview */}
+      {/* Featured Consultancy Options (3 Cards — No Time/Price on Home) */}
       <section className="section section-soft">
         <div className="container">
           <div
@@ -239,56 +239,63 @@ export const HomePage: React.FC = () => {
             style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: '100%', flexWrap: 'wrap', gap: 16 }}
           >
             <div>
-              <span className="eyebrow">Services &amp; Rates (CAD)</span>
+              <span className="eyebrow">Consultancy</span>
               <h2>Popular Consultation Options</h2>
-              <p>Transparent pricing in Canadian Dollars (CAD). Full catalog available on the Services page.</p>
+              <p>Select a consultancy area below. Session durations and pricing are shown on the next page.</p>
             </div>
             <Link to="/services" className="btn btn-outline">
-              View All 10 Services &rarr;
+              View All Services &rarr;
             </Link>
           </div>
 
-          {hydrating && services.length === 0 ? (
-            <div className="grid grid-3">
-              {[1, 2, 3].map((i) => (
-                <div className="card" key={i}>
-                  <div className="skeleton" style={{ height: 22, width: '60%', marginBottom: 14 }} />
-                  <div className="skeleton" style={{ height: 54, width: '100%', marginBottom: 18 }} />
-                  <div className="skeleton" style={{ height: 38, width: '50%' }} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-3 reveal-stagger">
-              {services.map((svc, idx) => {
-                const isFeatured = svc.slug === 'strategy-consulting' || idx === 1;
-                return (
-                  <div
-                    className={`card ${isFeatured ? 'card-featured' : ''}`}
-                    key={svc.id}
-                    style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
-                  >
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                        <span className="badge badge-gold">
-                          {isFeatured ? 'Most Popular · ' : ''}{svc.duration_minutes} min
-                        </span>
-                        <span className="tabular" style={{ color: 'var(--ink)', fontSize: '1.35rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
-                          {formatCAD(svc.price_cents)}
-                          <small style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--muted)', marginLeft: 4 }}>CAD</small>
-                        </span>
-                      </div>
-                      <h3 style={{ fontSize: '1.22rem', marginBottom: 8 }}>{svc.title}</h3>
-                      <p style={{ color: 'var(--slate-600)', fontSize: '0.93rem', marginBottom: 22 }}>{svc.short_description}</p>
+          <div className="grid grid-3 reveal-stagger">
+            {[
+              {
+                id: '00000000-0000-0000-0000-000000000010',
+                icon: '/icons/strategy.svg',
+                tag: 'Advisory',
+                title: 'General Consultancy',
+                desc: 'Structured one-on-one guidance across business, strategy, career decisions, and personal goals.',
+                featured: false,
+              },
+              {
+                id: '00000000-0000-0000-0000-000000000011',
+                icon: '/icons/location.svg',
+                tag: 'Most Popular',
+                title: 'Real Estate',
+                desc: 'Strategic advice on buying, selling, investment evaluation, and property financing decisions.',
+                featured: true,
+              },
+              {
+                id: '00000000-0000-0000-0000-000000000012',
+                icon: '/icons/growth.svg',
+                tag: 'Auto Advisory',
+                title: 'Cars',
+                desc: 'Unbiased guidance on vehicle selection, trade-ins, dealership quotes, and payment structuring.',
+                featured: false,
+              },
+            ].map((item) => (
+              <div
+                className={`card ${item.featured ? 'card-featured' : ''}`}
+                key={item.id}
+                style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                    <div className="icon-img-box" style={{ marginBottom: 0 }}>
+                      <img src={item.icon} alt="" className="icon-img" />
                     </div>
-                    <Link to={`/book?service=${svc.id}`} className="btn btn-primary btn-sm" style={{ width: '100%' }}>
-                      Book This Session &rarr;
-                    </Link>
+                    <span className="badge badge-gold">{item.tag}</span>
                   </div>
-                );
-              })}
-            </div>
-          )}
+                  <h3 style={{ fontSize: '1.28rem', marginBottom: 8 }}>{item.title}</h3>
+                  <p style={{ color: 'var(--slate-600)', fontSize: '0.94rem', marginBottom: 22 }}>{item.desc}</p>
+                </div>
+                <Link to={`/book?service=${item.id}`} className="btn btn-primary btn-sm" style={{ width: '100%' }}>
+                  Book This Session &rarr;
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
