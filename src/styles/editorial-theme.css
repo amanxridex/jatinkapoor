@@ -52,20 +52,80 @@ html[data-theme="editorial"] .navbar-inner {
 
 html[data-theme="editorial"] .navbar .brand-wordmark,
 html[data-theme="editorial"] .navbar .brand-logo-text {
-  color: #f0b938;
+  color: #f0b938 !important;
 }
 
-html[data-theme="editorial"] .navbar .nav-link {
+html[data-theme="editorial"] .navbar-inner > .nav-links .nav-link {
   color: #cfcfcb;
 }
 
-html[data-theme="editorial"] .navbar .nav-link:hover,
-html[data-theme="editorial"] .navbar .nav-link.active {
+html[data-theme="editorial"] .navbar-inner > .nav-links .nav-link:hover,
+html[data-theme="editorial"] .navbar-inner > .nav-links .nav-link.active {
   color: #ffffff;
 }
 
 html[data-theme="editorial"] .navbar .nav-link::after {
   background: #f0b938;
+}
+
+html[data-theme="editorial"] .mobile-menu {
+  background: #1d1d1c;
+  border: 1px solid #353532;
+  border-radius: 14px;
+  margin-top: 8px;
+}
+
+html[data-theme="editorial"] .mobile-menu .nav-link {
+  color: #f2f2ef;
+  border-bottom-color: #2f2f2c;
+}
+
+html[data-theme="editorial"] .mobile-menu .nav-link.active {
+  color: #f0b938;
+}
+
+html[data-theme="editorial"] .mobile-bottom-nav {
+  background: rgba(24, 24, 23, 0.96);
+  border-top: 1px solid #32322f;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="editorial"] .mobile-bottom-item {
+  color: #b8b8b2;
+}
+
+html[data-theme="editorial"] .mobile-bottom-item img {
+  filter: brightness(0) invert(1);
+  opacity: 0.78;
+}
+
+html[data-theme="editorial"] .mobile-bottom-item.active {
+  background: #f0b938;
+  color: #181817;
+}
+
+html[data-theme="editorial"] .mobile-bottom-item.active img {
+  filter: brightness(0);
+  opacity: 1;
+}
+
+html[data-theme="editorial"] .mobile-more-sheet {
+  background: #1d1d1c;
+  border-color: #353532;
+}
+
+html[data-theme="editorial"] .mobile-more-sheet .nav-link {
+  color: #f2f2ef;
+  border-bottom-color: #2f2f2c;
+}
+
+html[data-theme="editorial"] .mobile-more-sheet .nav-link.active {
+  color: #f0b938;
+}
+
+html[data-theme="editorial"] .mobile-more-sheet .btn-primary {
+  background: #f0b938;
+  color: #181817;
 }
 
 html[data-theme="editorial"] .navbar .btn-primary {

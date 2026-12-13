@@ -7,6 +7,7 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = () => {
   return (
     <span
+      className="brand-wordmark"
       style={{
         display: 'inline-block',
         fontWeight: 700,
