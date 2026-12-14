@@ -181,8 +181,46 @@ html[data-theme="cobalt"] .section-soft {
   background: #090e1c;
 }
 
-html[data-theme="cobalt"] .section-navy {
-  background: linear-gradient(180deg, #0b1838 0%, #060913 100%);
+html[data-theme="cobalt"] .section-navy,
+html[data-theme="cobalt"] .hero {
+  background:
+    radial-gradient(64% 56% at 50% 44%, rgba(37, 99, 235, 0.34) 0%, rgba(30, 64, 175, 0.2) 48%, transparent 78%),
+    linear-gradient(180deg, #0b1838 0%, #060913 100%);
+  color: #f8fafc;
+}
+
+html[data-theme="cobalt"] .hero h1 {
+  color: #ffffff;
+}
+
+html[data-theme="cobalt"] .hero-lead {
+  color: #cbd5e1;
+}
+
+html[data-theme="cobalt"] .hero-portrait-stage::before {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.42) 0%, transparent 70%);
+}
+
+html[data-theme="cobalt"] .profile-placeholder-card {
+  background: #0e1528;
+  border: none;
+  border-radius: 26px;
+  box-shadow: 0 24px 54px -12px rgba(37, 99, 235, 0.45);
+}
+
+html[data-theme="cobalt"] .about-portrait-wrap {
+  border: none;
+  border-radius: 22px;
+}
+
+html[data-theme="cobalt"] .bento-card-warm {
+  background: linear-gradient(155deg, #13234a 0%, #0e1528 100%);
+  border: none;
+  box-shadow: 0 20px 44px -14px rgba(37, 99, 235, 0.32);
+}
+
+html[data-theme="cobalt"] .footer::before {
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
 }
 
 /* Apple-Style Borderless Pill Buttons */
