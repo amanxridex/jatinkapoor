@@ -409,7 +409,7 @@ export const HomePage: React.FC = () => {
               },
               {
                 id: '00000000-0000-0000-0000-000000000011',
-                icon: '/icons/location.svg',
+                icon: '/icons/real-estate.svg',
                 tag: 'Most Popular',
                 title: 'Real Estate',
                 desc: 'Strategic advice on buying, selling, investment evaluation, and property financing decisions.',
@@ -417,7 +417,7 @@ export const HomePage: React.FC = () => {
               },
               {
                 id: '00000000-0000-0000-0000-000000000012',
-                icon: '/icons/growth.svg',
+                icon: '/icons/car.svg',
                 tag: 'Auto Advisory',
                 title: 'Cars',
                 desc: 'Unbiased guidance on vehicle selection, trade-ins, dealership quotes, and payment structuring.',
