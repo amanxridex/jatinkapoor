@@ -18,17 +18,34 @@ import {
   formatUtcInTimezone,
 } from '../utils/format';
 
+const BOOKING_MAJOR_SLUGS = new Set([
+  'general-consultation',
+  'cars-consultancy',
+  'real-estate-consultancy',
+]);
+
+function filterBookingServices(list: ConsultingService[]): ConsultingService[] {
+  const filtered = list.filter(
+    (s) =>
+      BOOKING_MAJOR_SLUGS.has(s.slug) ||
+      ['general consultation', 'cars', 'real estate'].includes(s.category.toLowerCase())
+  );
+  return filtered.length > 0 ? filtered : list;
+}
+
+const INITIAL_BOOKING_SERVICES = filterBookingServices(FALLBACK_SERVICES);
+
 export const BookingPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const preselectedServiceId = searchParams.get('service') || '';
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [services, setServices] = useState<ConsultingService[]>(FALLBACK_SERVICES);
+  const [services, setServices] = useState<ConsultingService[]>(INITIAL_BOOKING_SERVICES);
   const [loadingServices, setLoadingServices] = useState(false);
 
   // Step 1: Service & Consultation Info
   const initialService =
-    FALLBACK_SERVICES.find((s) => s.id === preselectedServiceId) || FALLBACK_SERVICES[0];
+    INITIAL_BOOKING_SERVICES.find((s) => s.id === preselectedServiceId) || INITIAL_BOOKING_SERVICES[0];
   const [selectedServiceId, setSelectedServiceId] = useState(initialService.id);
   const [duration, setDuration] = useState<number>(initialService.duration_minutes);
   const [consultationType, setConsultationType] = useState<ConsultationType>('online_video');
@@ -71,9 +88,10 @@ export const BookingPage: React.FC = () => {
     api
       .getServices()
       .then((list) => {
-        if (list.length > 0) {
-          setServices(list);
-          const matched = list.find((s) => s.id === preselectedServiceId) || list[0];
+        const filtered = filterBookingServices(list);
+        if (filtered.length > 0) {
+          setServices(filtered);
+          const matched = filtered.find((s) => s.id === preselectedServiceId) || filtered[0];
           if (matched) {
             setSelectedServiceId(matched.id);
             setDuration(matched.duration_minutes);
@@ -81,7 +99,7 @@ export const BookingPage: React.FC = () => {
         }
       })
       .catch(() => {
-        // Keep FALLBACK_SERVICES so all 10 consultation categories remain selectable
+        // Keep INITIAL_BOOKING_SERVICES so the three major consultation categories remain selectable
       })
       .finally(() => setLoadingServices(false));
   }, [preselectedServiceId]);
@@ -330,8 +348,8 @@ export const BookingPage: React.FC = () => {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
                     <div>
-                      <span style={{ fontSize: '0.88rem', color: 'var(--slate-500)' }}>Estimated Total: </span>
-                      <strong style={{ fontSize: '1.2rem', color: 'var(--navy-900)' }}>
+                      <span style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Estimated Total: </span>
+                      <strong style={{ fontSize: '1.2rem', color: 'var(--ink)' }}>
                         {formatCAD(totalAmountCents)} CAD
                       </strong>
                     </div>
@@ -647,7 +665,7 @@ export const BookingPage: React.FC = () => {
                   <p style={{ margin: '6px 0' }}>
                     <strong>Date &amp; Time:</strong> {formatUtcInTimezone(selectedSlot.start_time_utc, visitorTimezone)}
                   </p>
-                  <p style={{ margin: '12px 0 0', fontSize: '1.15rem', color: 'var(--navy-900)' }}>
+                  <p style={{ margin: '12px 0 0', fontSize: '1.15rem', color: 'var(--ink)' }}>
                     <strong>Total Due: {formatCAD(totalAmountCents)} CAD</strong>
                   </p>
                 </div>

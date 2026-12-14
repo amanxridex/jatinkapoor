@@ -4,6 +4,7 @@
    Zero Orange Anywhere Across All Pages
    ========================================================= */
 html[data-theme="cobalt"] {
+  color-scheme: dark;
   --cream: #060913;
   --cream-soft: #0a1020;
   --white: #0e1528;
@@ -287,6 +288,23 @@ html[data-theme="cobalt"] .form-control {
 html[data-theme="cobalt"] .form-control:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+html[data-theme="cobalt"] select.form-control,
+html[data-theme="cobalt"] select {
+  color-scheme: dark;
+}
+
+html[data-theme="cobalt"] select.form-control option,
+html[data-theme="cobalt"] select option {
+  background-color: #0e1528;
+  color: #f8fafc;
+}
+
+html[data-theme="cobalt"] select.form-control option:checked,
+html[data-theme="cobalt"] select option:checked {
+  background-color: #2563eb;
+  color: #ffffff;
 }
 
 html[data-theme="cobalt"] .range-slider {
