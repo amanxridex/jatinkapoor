@@ -74,6 +74,319 @@ export const HomePage: React.FC = () => {
     { icon: '/icons/career.svg', title: 'Action-Oriented Clarity', desc: 'Leave every consultation with prioritized next steps rather than vague theory.' },
   ];
 
+  // Scroll-trigger reveals + GPU parallax scrolling for Cobalt Blue theme
+  useEffect(() => {
+    if (theme !== 'cobalt') return;
+
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-cb-reveal]'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let io: IntersectionObserver | null = null;
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('cb-visible'));
+    } else {
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('cb-visible');
+              io?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' },
+      );
+      revealEls.forEach((el) => io?.observe(el));
+    }
+
+    let raf = 0;
+    const onScroll = () => {
+      if (raf || reduced) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = Math.min(900, window.scrollY || 0);
+        document.documentElement.style.setProperty('--cb-scroll', y.toFixed(1));
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      io?.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      document.documentElement.style.removeProperty('--cb-scroll');
+    };
+  }, [theme]);
+
+  if (theme === 'cobalt') {
+    return (
+      <>
+        {/* Ref 1: Atmospheric Ice-to-Royal-Blue Hero + Connected Node Hub */}
+        <section className="cb-hero">
+          <div className="cb-hero-parallax-orb" aria-hidden="true" />
+          <div className="container">
+            <div className="cb-hero-head">
+              <h1 className="cb-hero-title">
+                Strategic Consulting for{' '}
+                <span>Decisions That Scale</span>
+              </h1>
+              <p className="cb-hero-sub">
+                {subheadline} Based in Edmonton, Canada &mdash; 1-on-1 advisory across General Consultancy, Real
+                Estate, and Cars.
+              </p>
+              <Link to="/book" className="cb-hero-cta">
+                Book a Consultation &rarr;
+              </Link>
+            </div>
+
+            <div className="cb-hub-stage">
+              <div className="cb-hub-card" data-cb-reveal>
+                <span className="cb-hub-badge">01 · General</span>
+                <h3 style={{ fontSize: '1.12rem', color: '#0b1120', marginBottom: 6 }}>General Consultancy</h3>
+                <p style={{ fontSize: '0.86rem', color: '#475569', margin: '0 0 14px' }}>
+                  Business strategy, career direction, and structured execution roadmaps.
+                </p>
+                <Link to="/book?service=00000000-0000-0000-0000-000000000010" style={{ fontSize: '0.84rem', fontWeight: 700, color: '#1d4ed8' }}>
+                  Book Session &rarr;
+                </Link>
+              </div>
+
+              <div className="cb-hub-card cb-hub-portrait" data-cb-reveal>
+                <img src="/images/jatin-kapoor.jpg" alt="Jatin Kapoor — Multi-Domain Consultant" />
+                <strong style={{ fontSize: '1rem', color: '#0b1120' }}>Jatin Kapoor</strong>
+                <span style={{ fontSize: '0.78rem', color: '#1d4ed8', fontWeight: 600 }}>
+                  Edmonton, Canada · CAD ($)
+                </span>
+              </div>
+
+              <div className="cb-hub-card" data-cb-reveal>
+                <span className="cb-hub-badge">02 &amp; 03 · Assets</span>
+                <h3 style={{ fontSize: '1.12rem', color: '#0b1120', marginBottom: 6 }}>Real Estate &amp; Cars</h3>
+                <p style={{ fontSize: '0.86rem', color: '#475569', margin: '0 0 14px' }}>
+                  Property investment evaluation, vehicle financing breakdowns, and trade-in clarity.
+                </p>
+                <Link to="/emi-calculator" style={{ fontSize: '0.84rem', fontWeight: 700, color: '#1d4ed8' }}>
+                  Payment Calculator &rarr;
+                </Link>
+              </div>
+            </div>
+
+            <div className="cb-trust-row">
+              <div>Trusted by founders, homebuyers, and professionals across Canada</div>
+              <div className="cb-trust-logos">
+                <span>General Consultancy</span>
+                <span>Real Estate</span>
+                <span>Cars Advisory</span>
+                <span>Payment Calculator</span>
+                <span>Stripe Verified</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Ref 2: Sweeping Cobalt Wave + 4-Col Core Capabilities */}
+        <section className="cb-wave-band">
+          <div className="cb-wave-glow" aria-hidden="true" />
+          <div className="container">
+            <div style={{ maxWidth: 620 }} data-cb-reveal>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#60a5fa' }}>
+                Core Capabilities
+              </span>
+              <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.9rem)', color: '#ffffff', margin: '10px 0 0' }}>
+                Advisory Intelligence &amp; Structured Execution
+              </h2>
+            </div>
+
+            <div className="cb-cap-grid">
+              {specialties.map((item, idx) => (
+                <div className={`cb-cap-card ${idx === 1 ? 'featured' : ''}`} key={item.title} data-cb-reveal>
+                  <div className="cb-cap-num">0{idx + 1}</div>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ref 3: High-Contrast White Services Bento Slide + Electric Blue Vision Banner */}
+        <section className="cb-slide-wrap">
+          <div className="container">
+            <div className="cb-white-slide" data-cb-reveal>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+                <div>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#2563eb' }}>
+                    Consultancy Focus
+                  </span>
+                  <h2 style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', color: '#0b1120', margin: '4px 0 0' }}>
+                    Our Core Services
+                  </h2>
+                </div>
+                <Link to="/services" className="btn btn-primary btn-sm">
+                  View All Services &rarr;
+                </Link>
+              </div>
+
+              <div className="cb-bento-tiles">
+                <Link to="/book?service=00000000-0000-0000-0000-000000000010" className="cb-tile cb-tile-dark">
+                  <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>01 · ADVISORY</span>
+                  <div>
+                    <h3 style={{ color: '#fff', fontSize: '1.2rem', margin: '0 0 6px' }}>General Consultancy</h3>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: '#cbd5e1' }}>
+                      Business, career, and strategic decision clarity in 1-on-1 sessions.
+                    </p>
+                  </div>
+                </Link>
+
+                <Link to="/book?service=00000000-0000-0000-0000-000000000011" className="cb-tile cb-tile-blue">
+                  <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>02 · MOST POPULAR</span>
+                  <div>
+                    <h3 style={{ color: '#fff', fontSize: '1.2rem', margin: '0 0 6px' }}>Real Estate</h3>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: '#e0ecff' }}>
+                      Buying, selling, investment evaluation, and property financing strategy.
+                    </p>
+                  </div>
+                </Link>
+
+                <Link to="/book?service=00000000-0000-0000-0000-000000000012" className="cb-tile cb-tile-soft">
+                  <span style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: 700 }}>03 · AUTOMOTIVE</span>
+                  <div>
+                    <h3 style={{ color: '#0f172a', fontSize: '1.2rem', margin: '0 0 6px' }}>Cars Consultancy</h3>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569' }}>
+                      Vehicle selection, trade-in strategy, dealership quote check, and loan math.
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+            <div className="cb-vision-banner" data-cb-reveal>
+              <div>
+                <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.85, marginBottom: 10 }}>
+                  Our Vision
+                </div>
+                <h2 style={{ color: '#fff', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', margin: 0, lineHeight: 1.2 }}>
+                  Financial &amp; strategic clarity comes from turning complex decisions into a clear, purpose-driven
+                  plan.
+                </h2>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <Link to="/emi-calculator" className="ed-btn-white">
+                  Try Payment Calculator &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Ref 4: Midnight Client Moments & Actionable Roadmap */}
+        <section className="section">
+          <div className="container">
+            <div style={{ maxWidth: 640 }} data-cb-reveal>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#60a5fa' }}>
+                How We Work
+              </span>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.5rem)', margin: '8px 0 0' }}>
+                Three Perspectives, One Clear Outcome
+              </h2>
+            </div>
+
+            <div className="cb-persona-grid">
+              <div className="cb-persona-dark" data-cb-reveal>
+                <span style={{ fontSize: '0.74rem', color: '#60a5fa', fontWeight: 700, textTransform: 'uppercase' }}>
+                  01 · Your Context
+                </span>
+                <h3 style={{ margin: '10px 0', color: '#fff' }}>Confidential &amp; Objective</h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: 0 }}>
+                  Share your exact scenario &mdash; whether structuring a business move, evaluating a property, or
+                  comparing auto financing quotes.
+                </p>
+              </div>
+
+              <div className="cb-persona-blue" data-cb-reveal>
+                <span style={{ fontSize: '0.74rem', color: '#dbeafe', fontWeight: 700, textTransform: 'uppercase' }}>
+                  02 · Session Flow
+                </span>
+                <h3 style={{ margin: '10px 0', color: '#fff' }}>4-Step Advisory</h3>
+                <ol style={{ margin: 0, paddingLeft: 18, fontSize: '0.88rem', lineHeight: 1.7, color: '#eff6ff' }}>
+                  <li>Choose General, Real Estate, or Cars</li>
+                  <li>Pick your duration &amp; timezone slot</li>
+                  <li>Complete secure CAD checkout</li>
+                  <li>Leave with an actionable roadmap</li>
+                </ol>
+              </div>
+
+              <div className="cb-persona-white" data-cb-reveal>
+                <span style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase' }}>
+                  03 · Next Step
+                </span>
+                <h3 style={{ margin: '10px 0', color: '#0f172a' }}>Ready When You Are</h3>
+                <p style={{ color: '#475569', fontSize: '0.9rem', margin: '0 0 18px' }}>
+                  Book online in your local timezone or reach out at consult@jatinkapoor.solutions.
+                </p>
+                <Link to="/book" className="btn btn-primary btn-sm">
+                  Book Consultation &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQs */}
+        {faqs.length > 0 && (
+          <section className="section section-soft">
+            <div className="container" style={{ maxWidth: 820 }}>
+              <div className="section-header center">
+                <span className="eyebrow">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {faqs.map((faq) => {
+                  const isOpen = openFaq === faq.id;
+                  return (
+                    <div className={`card faq-card ${isOpen ? 'open' : ''}`} key={faq.id}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                        aria-expanded={isOpen}
+                        style={{
+                          width: '100%',
+                          background: 'none',
+                          border: 'none',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          padding: 0,
+                          fontWeight: 600,
+                          fontSize: '1.02rem',
+                          color: 'var(--ink)',
+                          gap: 12,
+                        }}
+                      >
+                        <span>{faq.question}</span>
+                        <span className="faq-plus" aria-hidden="true">+</span>
+                      </button>
+                      <div className={`faq-collapse ${isOpen ? 'open' : ''}`} aria-hidden={!isOpen}>
+                        <div className="faq-collapse-inner">
+                          <p>{faq.answer}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+      </>
+    );
+  }
+
   if (theme === 'editorial') {
     return (
       <>

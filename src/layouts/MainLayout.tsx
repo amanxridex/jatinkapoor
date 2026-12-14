@@ -167,7 +167,11 @@ export const MainLayout: React.FC = () => {
                 aria-label="Switch website theme"
               >
                 <span className="theme-switcher-dot" aria-hidden="true" />
-                {theme === 'editorial' ? 'Theme: Editorial Amber' : 'Theme: Sunset Light'}
+                {theme === 'editorial'
+                  ? 'Theme: Editorial Amber'
+                  : theme === 'cobalt'
+                  ? 'Theme: Cobalt Blue'
+                  : 'Theme: Sunset Light'}
               </button>
             </div>
           </div>
