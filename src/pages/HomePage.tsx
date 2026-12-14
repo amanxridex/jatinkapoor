@@ -6,83 +6,13 @@ import { useScrollReveal } from '../hooks/useReveal';
 import { useSeo } from '../hooks/useSeo';
 import { useSiteTheme } from '../hooks/useTheme';
 import { CardDeal, type DealCard } from '../components/CardDeal';
-import type { ConsultingService, FaqItem, SiteSettingsMap, Testimonial } from '../types';
+import type { ConsultingService, FaqItem, SiteSettingsMap } from '../types';
 import { formatCAD } from '../utils/format';
-
-const FALLBACK_TESTIMONIALS: Testimonial[] = [
-  {
-    id: 't-1',
-    client_name: 'Rohan Malhotra',
-    client_role: 'Founder & Managing Director',
-    company: 'NorthBridge Logistics',
-    quote: 'Jatin brought immediate clarity to our Q3 operational bottlenecks. In one 60-minute session we restructured our client onboarding and cut delivery delays in half.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 1,
-  },
-  {
-    id: 't-2',
-    client_name: 'Priya Nair',
-    client_role: 'Product Manager',
-    company: 'FinEdge Toronto',
-    quote: 'Practical, sharp, and zero fluff. His structured decision framework helped me navigate a senior leadership transition with total confidence.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 2,
-  },
-  {
-    id: 't-3',
-    client_name: 'David Chen',
-    client_role: 'Operations Lead',
-    company: 'Maple Auto Group',
-    quote: 'From vehicle financing breakdowns to vendor workflow automation, Jatin translates complex numbers and options into clear next steps.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 3,
-  },
-  {
-    id: 't-4',
-    client_name: 'Ananya Verma',
-    client_role: 'Co-Founder',
-    company: 'Crafted Studio',
-    quote: 'We were stuck overbuilding our MVP for months. After two advisory sessions, we scoped a crisp launch plan and signed our first three enterprise clients.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 4,
-  },
-  {
-    id: 't-5',
-    client_name: 'Marcus Thompson',
-    client_role: 'Independent Consultant',
-    company: 'Ottawa',
-    quote: 'Direct, confidential, and genuinely invested in measurable results. Worth every dollar of the CAD consultation rate.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 5,
-  },
-  {
-    id: 't-6',
-    client_name: 'Simran Kaur',
-    client_role: 'Director of Growth',
-    company: 'Veloce Retail',
-    quote: 'Our leadership team walked away with a prioritized 90-day execution roadmap instead of generic slide-deck theory.',
-    is_placeholder: false,
-    rating: 5,
-    is_published: true,
-    display_order: 6,
-  },
-];
 
 export const HomePage: React.FC = () => {
   const { theme } = useSiteTheme();
   const [settings, setSettings] = useState<SiteSettingsMap>({});
   const [services, setServices] = useState<ConsultingService[]>(FALLBACK_SERVICES.slice(0, 6));
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(FALLBACK_TESTIMONIALS);
   const [faqs, setFaqs] = useState<FaqItem[]>(FALLBACK_FAQS);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [hydrating, setHydrating] = useState(true);
@@ -99,12 +29,10 @@ export const HomePage: React.FC = () => {
     Promise.allSettled([
       api.getSiteSettings(),
       api.getServices(),
-      api.getTestimonials(),
       api.getFaqs(),
-    ]).then(([sRes, svcRes, tRes, fRes]) => {
+    ]).then(([sRes, svcRes, fRes]) => {
       if (sRes.status === 'fulfilled') setSettings(sRes.value);
       if (svcRes.status === 'fulfilled' && svcRes.value.length > 0) setServices(svcRes.value.slice(0, 6));
-      if (tRes.status === 'fulfilled' && tRes.value.length > 0) setTestimonials(tRes.value);
       if (fRes.status === 'fulfilled' && fRes.value.length > 0) setFaqs(fRes.value);
       setHydrating(false);
     });
@@ -325,39 +253,6 @@ export const HomePage: React.FC = () => {
                   <Link to={`/book?service=${col.id}`} className="ed-btn-amber" style={{ alignSelf: 'flex-start' }}>
                     Book Session &#8627;
                   </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials Marquee */}
-        <section className="section">
-          <div className="container">
-            <div className="section-header center">
-              <span className="eyebrow">Client Feedback</span>
-              <h2>Trusted by Founders, Leaders &amp; Professionals</h2>
-              <p>Hover any card to pause.</p>
-            </div>
-          </div>
-          <div className="marquee-viewport" aria-label="Client testimonials">
-            <div className="marquee-track">
-              {[...testimonials, ...testimonials].map((t, idx) => (
-                <div className="marquee-card" key={`${t.id}-ed-${idx}`} aria-hidden={idx >= testimonials.length}>
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                      <span style={{ color: 'var(--orange)', fontSize: '1.1rem', letterSpacing: '0.1em' }}>★★★★★</span>
-                    </div>
-                    <p style={{ fontStyle: 'italic', color: 'var(--ink-soft)', marginBottom: 18, fontSize: '0.95rem', lineHeight: 1.6 }}>
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div>
-                    <strong style={{ display: 'block', color: 'var(--ink)', fontSize: '0.96rem' }}>{t.client_name}</strong>
-                    <span style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
-                      {t.client_role}{t.company ? `, ${t.company}` : ''}
-                    </span>
-                  </div>
                 </div>
               ))}
             </div>
@@ -592,44 +487,6 @@ export const HomePage: React.FC = () => {
                 <span style={{ color: 'var(--orange)', fontWeight: 700, fontSize: '1.2rem' }}>{s.step}</span>
                 <h3 style={{ marginTop: 10, marginBottom: 10 }}>{s.title}</h3>
                 <p style={{ color: 'var(--slate-600)', margin: 0 }}>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials — Infinite Horizontal Marquee (Pauses on Hover) */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header center">
-            <span className="eyebrow">Client Feedback</span>
-            <h2>Trusted by Founders, Leaders &amp; Professionals</h2>
-            <p>Real outcomes from focused one-on-one advisory sessions. Hover any card to pause.</p>
-          </div>
-        </div>
-        <div className="marquee-viewport" aria-label="Client testimonials">
-          <div className="marquee-track">
-            {[...testimonials, ...testimonials].map((t, idx) => (
-              <div className="marquee-card" key={`${t.id}-${idx}`} aria-hidden={idx >= testimonials.length}>
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                    <span style={{ color: 'var(--orange)', fontSize: '1.1rem', letterSpacing: '0.1em' }}>
-                      ★★★★★
-                    </span>
-                    {t.is_placeholder && (
-                      <span className="badge badge-warning">Sample</span>
-                    )}
-                  </div>
-                  <p style={{ fontStyle: 'italic', color: 'var(--ink-soft)', marginBottom: 18, fontSize: '0.95rem', lineHeight: 1.6 }}>
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div>
-                  <strong style={{ display: 'block', color: 'var(--ink)', fontSize: '0.96rem' }}>{t.client_name}</strong>
-                  <span style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
-                    {t.client_role}{t.company ? `, ${t.company}` : ''}
-                  </span>
-                </div>
               </div>
             ))}
           </div>
