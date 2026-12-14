@@ -396,7 +396,32 @@ html[data-theme="cobalt"] .footer-cta-bar {
 }
 
 html[data-theme="cobalt"] .footer-wordmark {
-  color: rgba(255, 255, 255, 0.04);
+  background: linear-gradient(
+    110deg,
+    rgba(30, 58, 138, 0.25) 0%,
+    rgba(37, 99, 235, 0.55) 22%,
+    #60a5fa 42%,
+    #bfdbfe 50%,
+    #3b82f6 60%,
+    rgba(30, 58, 138, 0.45) 80%,
+    rgba(30, 58, 138, 0.25) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(59, 130, 246, 0.28));
+  animation: cobaltWordmarkShader 6.5s linear infinite;
+}
+
+@keyframes cobaltWordmarkShader {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
 }
 
 html[data-theme="cobalt"] .footer-status-dot {
